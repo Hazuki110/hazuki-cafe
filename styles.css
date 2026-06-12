@@ -1,0 +1,507 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0e0d0b;
+  --bg2: #141310;
+  --bg3: #1a1814;
+  --gold: #c9a96e;
+  --gold-light: #e2c99a;
+  --cream: #f0ece4;
+  --muted: #7a7570;
+  --text: #e8e2d8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 300;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/*
+  NAV
+*/
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(14, 13, 11, 0.9), transparent);
+}
+.logo {
+  font-family:
+    Cormorant Garamond,
+    serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links li a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links li a:hover {
+  color: var(--gold);
+}
+
+/*
+  HERO
+*/
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  background: var(--bg);
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 60% 50% at 50% 60%,
+      rgba(201, 169, 110, 0.07) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 40% at 20% 30%,
+      rgba(201, 169, 110, 0.04) 0%,
+      transparent 60%
+    );
+}
+.hero-image {
+  position: absolute; /* 親要素(#hero)に対して絶対配置 */
+  inset: 0; /* 上下左右を0にして全体に広げる */
+  z-index: -1; /* 文字の下に隠す */
+  background-image: url("images/petr-sevcovic-qE1jxYXiwOA-unsplash.jpg");
+  background-size: cover; /* エリアを埋め尽くす */
+  background-position: center; /* 画像の中央を表示 */
+  filter: brightness(0.6); /* 少し暗くして文字を見やすくする */
+  height: 100%;
+  width: 100%;
+}
+
+#hero {
+  /* 今はおそらく 100vh とかになっていると思いますが、ここを少し増やします */
+  height: 120vh;
+  /* 最小の高さを確保するとより安定します */
+  min-height: 800px;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.3s forwards;
+}
+.hero-title {
+  font-family:
+    Cormorant Garamond,
+    serif;
+  font-size: clamp(3em, 8vw, 7rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  opacity: 0;
+  animation: fadeUp 1s ease 0.6s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-sub {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  letter-spacing: 0.4em;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.9s forwards;
+}
+.hero-line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  margin: 3rem auto 0;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.2s forwards;
+}
+
+/*
+  交通セクション
+*/
+.section {
+  padding: 8rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-label::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.4;
+}
+.section-title {
+  font-family:
+    Cormorant Garamond,
+    serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--cream);
+  margin-bottom: 2rem;
+}
+.section-body {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 2;
+  max-width: 520px;
+}
+
+/*
+  Concept
+*/
+#concept {
+  padding-top: 150px; /* ヒーローとの間に隙間を作ります */
+  padding-bottom: 50px;
+  background-color: var(--bg); /* 背景をしっかり塗りつぶして重なりを防ぎます */
+  position: relative;
+  z-index: 10;
+}
+
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.concept-image {
+  aspect-ratio: 3/4;
+  background: var(--bg3);
+  border: 1px solid rgba(201, 169, 110, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  max-width: 500px; /* 画像の最大幅を制限します */
+  max-height: 500px; /* 画像の最大高さを制限します */
+  margin: 0 auto; /* 枠を中央寄せにします */
+}
+.concept-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 30% 40%,
+    rgba(201, 169, 110, 0.08),
+    transparent 60%
+  );
+}
+.img-placeholder {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: rgba(201, 169, 110, 0.3);
+  text-transform: uppercase;
+}
+
+/*
+  Menu
+*/
+.menu-section {
+  background: var(--bg2);
+  padding: 8rem 2rem;
+}
+.menu-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 4rem;
+}
+.menu-card {
+  background: var(--bg3);
+  padding: 3rem 2rem;
+  border: 1px solid rgba(201, 169, 110, 0.06);
+  transition:
+    border-color 0.4s,
+    background 0.4s;
+  cursor: default;
+}
+.menu-card-img {
+  width: 100%;
+  height: 200px; /* お好みの高さに変えてください */
+  object-fit: cover; /* 画像が歪まないように調整します */
+  margin-bottom: 1.5rem;
+  border-radius: 4px; /* 少し丸みをつけると上品です */
+}
+.menu-card:hover {
+  border-color: rgba(201, 169, 110, 0.2);
+  background: #1e1c17;
+}
+.menu-num {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.75rem;
+  color: var(--gold);
+  opacity: 0.5;
+  letter-spacing: 0.2em;
+  margin-bottom: 1.5rem;
+}
+.menu-name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+.menu-name-jp {
+  font-family:
+    Noto Sans JP,
+    sans-serif;
+  font-size: 0.75rem;
+  color: var(--gold);
+  opacity: 0.7;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.2rem;
+}
+.menu-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+}
+.menu-price {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.1rem;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+}
+.concept-image img {
+  width: 100%; /* 親要素いっぱいに広げます */
+  height: 100%; /* 親要素の高さいっぱいにします */
+  object-fit: cover; /* これで綺麗に収まりますわ */
+}
+
+/*
+Access
+*/
+.access-section {
+  padding: 8rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.access-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  margin-top: 4rem;
+  align-items: start;
+}
+.access-map {
+  aspect-ratio: 4/3;
+  background: var(--bg3);
+  border: 1px solid rgba(201, 169, 110, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.access-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.access-item-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.access-item-value {
+  font-size: 0.85rem;
+  color: var(--text);
+  line-height: 1.8;
+}
+.divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(201, 169, 110, 0.1);
+}
+
+/*
+  CTA
+*/
+.cta-section {
+  background: var(--bg2);
+  padding: 8rem 2rem;
+  text-align: center;
+}
+.cta-title {
+  font-family:
+    Cormorant Garamond,
+    serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+.cta-sub {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 3rem;
+  letter-spacing: 0.1em;
+}
+.btn {
+  display: inline-block;
+  padding: 1rem 3rem;
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.3rem;
+  text-transform: uppercase;
+  transition: all 0.4s;
+}
+.btn:hover {
+  background: rgba(201, 169, 110, 0.08);
+  border-color: var(--gold);
+}
+
+/*
+Footer
+*/
+footer {
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(201, 169, 110, 0.08);
+}
+.footer-logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+}
+.footer-copy {
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/*
+アニメーション
+*/
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/*
+レスポンシブ
+*/
+@media (max-width: 768px) {
+  nav {
+    padding: 1.2rem 1.5rem;
+  }
+  .nav-links {
+    display: none;
+  }
+  .concept-grid,
+  .access-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+  footer {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-eyebrow,
+  .hero-title,
+  .hero-sub,
+  .hero-line {
+    animation: none;
+    opacity: 1;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
